@@ -3,6 +3,8 @@ console.log("jeg er i kommunedropdown2")
 const urlKommune = "https://api.dataforsyningen.dk/kommuner";
 const ddKommuner = document.getElementById("ddKommuner");
 const divTag = document.getElementById("atags");
+const inpKode = document.getElementById("inpKode");
+const pbSetKode = document.getElementById("pbSetKode");
 
 function fetchAnyUrl(any) {
     return fetch(any).then(response => response.json());
@@ -35,14 +37,14 @@ async function actionFetch() {
 
 function createATag(kommune) {
     console.log(kommune);
-    if (kommune.erTaget) return;
+    if (kommune.isTaken) return;
     const aElement = document.createElement("a");
     aElement.innerText = kommune.navn;
     aElement.setAttribute("href", kommune.href);
     divTag.appendChild(aElement);
     const brTag = document.createElement("br");
     divTag.appendChild(brTag);
-    kommune.erTaget = true;
+    kommune.isTaken = true;
 }
 
 function selectKommune(ev) {
@@ -52,6 +54,14 @@ function selectKommune(ev) {
     createATag(kommune)
 }
 
+function setDropdown() {
+    const kode = inpKode.value;
+    console.log(kode);
+    ddKommuner.value = kode;
+}
+
 pbFetchKommuner = document.getElementById("pbFetchKommuner")
 pbFetchKommuner.addEventListener('click', actionFetch)
 ddKommuner.addEventListener('change', selectKommune)
+pbSetKommune = document.addEventListener('click', setDropdown);
+
